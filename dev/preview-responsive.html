@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><style>
+body{margin:0;background:#333;display:flex;gap:12px;padding:10px;font:11px system-ui;color:#fff}
+div{display:flex;flex-direction:column;gap:4px}iframe{border:0;background:#000}
+</style>
+<div><span>390×844 dark — menu OPEN</span><iframe id="a" src="../index.html" width="390" height="844"></iframe></div>
+<div><span>390×844 light</span><iframe id="b" src="../index.html" width="390" height="844"></iframe></div>
+<div><span>768×844 light — stay/find</span><iframe id="c" src="../index.html#stay" width="768" height="844"></iframe></div>
+<script>
+addEventListener('load',()=>{setTimeout(()=>{
+  const a=document.getElementById('a').contentDocument;
+  a.documentElement.setAttribute('data-theme','mughal');
+  a.getElementById('burger').click();
+  const b=document.getElementById('b').contentDocument;
+  b.documentElement.setAttribute('data-theme','ivory');
+  const c=document.getElementById('c').contentDocument;
+  c.documentElement.setAttribute('data-theme','ivory');
+  [b,c].forEach(d=>{
+    const s=d.createElement('style');
+    s.textContent='.reveal{opacity:1!important;transform:none!important;transition:none!important}';
+    d.head.appendChild(s);
+    d.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager');
+  });
+},2200);});
+</script>

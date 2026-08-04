@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><style>
+body{margin:0;background:#222;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px;font:12px system-ui;color:#fff}
+div{display:flex;flex-direction:column;gap:4px}iframe{border:0;width:100%;height:1500px;background:#000}
+</style>
+<div><span>heritage (default)</span><iframe data-t="heritage" src="../index.html#signature"></iframe></div>
+<div><span>mughal</span><iframe data-t="mughal" src="../index.html#signature"></iframe></div>
+<div><span>steakhouse</span><iframe data-t="steakhouse" src="../index.html#signature"></iframe></div>
+<div><span>ivory</span><iframe data-t="ivory" src="../index.html#signature"></iframe></div>
+<script>
+document.querySelectorAll('iframe').forEach(f=>{
+  f.addEventListener('load',()=>{
+    f.contentDocument.documentElement.setAttribute('data-theme', f.dataset.t);
+    const s=f.contentDocument.createElement('style');
+    s.textContent='.reveal{opacity:1!important;transform:none!important;transition:none!important}.wa-float{display:none!important}';
+    f.contentDocument.head.appendChild(s);
+    f.contentDocument.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager');
+  });
+});
+</script>

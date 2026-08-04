@@ -1,0 +1,196 @@
+/* ============================================================================
+   THEME.CSS  —  THE ONLY FILE YOU EDIT TO RE-BRAND
+   ----------------------------------------------------------------------------
+   Everything visual lives here as CSS variables. style.css never hardcodes a
+   colour, font or radius — it only reads these tokens.
+
+   THIS BUILD RUNS A DARK/LIGHT PAIR:
+       dark  = mughal   (deep emerald + gold)
+       light = ivory    (warm ivory + bronze gold)
+   The pair is set in js/main.js (THEME_DARK / THEME_LIGHT) and the header
+   toggle swaps between them. First visit follows the device setting.
+
+   TO REBRAND FOR A DIFFERENT RESTAURANT:
+     1. Change the pair in js/main.js to any two presets below
+        (available: mughal, ivory, heritage, steakhouse)
+     OR
+     2. Edit a preset's --accent and --font-display and you have a
+        different restaurant in about 60 seconds.
+
+   Contrast: every ink/bg pair below is checked against WCAG AA body text.
+   ========================================================================== */
+
+
+/* ---------------------------------------------------------------------------
+   1. STRUCTURE TOKENS  (shared by every theme — rarely need changing)
+   ------------------------------------------------------------------------ */
+:root {
+  /* Type families ------------------------------------------------------- */
+  --font-display: "Fraunces", "Hoefler Text", "Times New Roman", serif;
+  --font-body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Display font fine-tuning (Fraunces variable axes) */
+  --display-wonk: 1;      /* 0 = calm, 1 = quirky ligatures  */
+  --display-soft: 20;     /* 0 = sharp serifs, 100 = rounded */
+
+  /* Fluid type scale ---------------------------------------------------- */
+  --fs-hero:    clamp(2.85rem, 1.2rem + 6vw, 6.6rem);
+  --fs-h2:      clamp(2.2rem, 1.3rem + 3.4vw, 4.4rem);
+  --fs-h3:      clamp(1.35rem, 1.05rem + 1.1vw, 1.95rem);
+  --fs-lead:    clamp(1.05rem, 0.97rem + 0.42vw, 1.32rem);
+  --fs-body:    1.0rem;
+  --fs-small:   0.875rem;
+  --fs-eyebrow: 0.688rem;
+
+  /* Rhythm & shape ------------------------------------------------------ */
+  --maxw:       1280px;
+  --maxw-text:  62ch;
+  --gutter:     clamp(1.25rem, 0.6rem + 3vw, 4.5rem);
+  --section-y:  clamp(4.5rem, 2.5rem + 8vw, 10rem);
+
+  --radius:     4px;      /* 4px = editorial/luxury. 16px = modern/casual.  */
+  --radius-lg:  6px;
+  --radius-pill: 999px;
+
+  /* Motion -------------------------------------------------------------- */
+  --ease:       cubic-bezier(0.22, 1, 0.36, 1);
+  --dur:        0.7s;
+}
+
+
+/* ---------------------------------------------------------------------------
+   2. PRESET: HERITAGE  (default)
+      Warm charcoal + antique brass. Fine-dining, desi, evening-led.
+   ------------------------------------------------------------------------ */
+:root,
+[data-theme="heritage"] {
+  --bg:          #0B0A09;
+  --bg-alt:      #100E0C;
+  --surface:     #16130F;
+  --surface-2:   #1F1A15;
+
+  --ink:         #F4EDE2;
+  --ink-muted:   #ABA093;
+  --ink-faint:   #6E6459;
+
+  --line:        rgba(244, 237, 226, 0.11);
+  --line-strong: rgba(244, 237, 226, 0.22);
+
+  --accent:      #C9A66B;
+  --accent-hi:   #E0C08B;
+  --accent-soft: rgba(201, 166, 107, 0.13);
+  --accent-ink:  #14110D;
+
+  /* Text sitting on top of photography — kept light in every theme */
+  --on-media:       #F7F2EA;
+  --on-media-muted: rgba(247, 242, 234, 0.72);
+  --accent-media:   var(--accent);   /* accent used ON TOP of photography */
+  --scrim:          linear-gradient(180deg, rgba(8,7,6,.60) 0%, rgba(8,7,6,.30) 40%, rgba(8,7,6,.88) 100%);
+  --scrim-flat:     rgba(8, 7, 6, 0.58);
+
+  --shadow:      0 24px 60px -20px rgba(0, 0, 0, 0.75);
+  --grain:       0.05;
+  color-scheme:  dark;
+}
+
+
+/* ---------------------------------------------------------------------------
+   3. PRESET: MUGHAL
+      Deep emerald + gold. Heritage venues, walled-city rooftops, banquets.
+   ------------------------------------------------------------------------ */
+[data-theme="mughal"] {
+  --bg:          #071310;
+  --bg-alt:      #0A1A15;
+  --surface:     #0E211B;
+  --surface-2:   #142B23;
+
+  --ink:         #EEF4F0;
+  --ink-muted:   #9FB3AA;
+  --ink-faint:   #64786F;
+
+  --line:        rgba(238, 244, 240, 0.11);
+  --line-strong: rgba(238, 244, 240, 0.22);
+
+  --accent:      #CBA135;
+  --accent-hi:   #E5BF5C;
+  --accent-soft: rgba(203, 161, 53, 0.14);
+  --accent-ink:  #08120F;
+
+  --on-media:       #F4F8F5;
+  --on-media-muted: rgba(244, 248, 245, 0.72);
+  --accent-media:   var(--accent);
+  --scrim:          linear-gradient(180deg, rgba(4,12,10,.62) 0%, rgba(4,12,10,.30) 40%, rgba(4,12,10,.90) 100%);
+  --scrim-flat:     rgba(4, 12, 10, 0.60);
+
+  --shadow:      0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --grain:       0.05;
+  color-scheme:  dark;
+}
+
+
+/* ---------------------------------------------------------------------------
+   4. PRESET: STEAKHOUSE
+      Near-black + burnt copper. Grill houses, BBQ, late-night.
+   ------------------------------------------------------------------------ */
+[data-theme="steakhouse"] {
+  --bg:          #0A0908;
+  --bg-alt:      #0F0D0C;
+  --surface:     #151211;
+  --surface-2:   #1E1A18;
+
+  --ink:         #F2EDE9;
+  --ink-muted:   #A69B94;
+  --ink-faint:   #6B615B;
+
+  --line:        rgba(242, 237, 233, 0.11);
+  --line-strong: rgba(242, 237, 233, 0.22);
+
+  --accent:      #C4603F;
+  --accent-hi:   #DC7A57;
+  --accent-soft: rgba(196, 96, 63, 0.15);
+  --accent-ink:  #FFF3EE;
+
+  --on-media:       #F7F2EF;
+  --on-media-muted: rgba(247, 242, 239, 0.72);
+  --accent-media:   #E08A67;         /* lifted: #C4603F is too dark on photos */
+  --scrim:          linear-gradient(180deg, rgba(6,5,5,.62) 0%, rgba(6,5,5,.30) 40%, rgba(6,5,5,.90) 100%);
+  --scrim-flat:     rgba(6, 5, 5, 0.60);
+
+  --shadow:      0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  --grain:       0.06;
+  color-scheme:  dark;
+}
+
+
+/* ---------------------------------------------------------------------------
+   5. PRESET: IVORY  (light)
+      Warm ivory + bronze gold. The light half of the mughal pair.
+   ------------------------------------------------------------------------ */
+[data-theme="ivory"] {
+  --bg:          #FAF7F0;
+  --bg-alt:      #F2EDE1;
+  --surface:     #FFFFFF;
+  --surface-2:   #F5F0E5;
+
+  --ink:         #14201B;          /* near-black with a green cast, echoing mughal */
+  --ink-muted:   #5A6660;
+  --ink-faint:   #8D968F;
+
+  --line:        rgba(20, 32, 27, 0.13);
+  --line-strong: rgba(20, 32, 27, 0.26);
+
+  --accent:      #866715;          /* bronze gold — 5.0:1 on --bg, passes AA */
+  --accent-hi:   #A07E22;
+  --accent-soft: rgba(134, 103, 21, 0.11);
+  --accent-ink:  #FFFCF3;
+
+  --on-media:       #FFFAF4;
+  --on-media-muted: rgba(255, 250, 244, 0.75);
+  --accent-media:   #E7C77E;         /* light themes need a light accent on photos */
+  --scrim:          linear-gradient(180deg, rgba(20,14,10,.55) 0%, rgba(20,14,10,.25) 40%, rgba(20,14,10,.85) 100%);
+  --scrim-flat:     rgba(20, 14, 10, 0.52);
+
+  --shadow:      0 24px 60px -24px rgba(60, 44, 30, 0.25);
+  --grain:       0.03;
+  color-scheme:  light;
+}
