@@ -98,6 +98,9 @@
   function setMenu(open) {
     if (!nav || !burger) return;
     nav.classList.toggle("is-open", open);
+    // Flagged on <html> so CSS can strip the stuck header's backdrop-filter,
+    // which would otherwise trap the fixed overlay inside the header's box.
+    root.classList.toggle("nav-open", open);
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.style.overflow = open ? "hidden" : "";
