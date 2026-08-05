@@ -233,6 +233,35 @@ em { font-style: italic; }
   gap: 2rem;
 }
 
+/* ---------------------------------------------------------------------------
+   Header over the hero photo.
+   Until it sticks, the header is transparent and sits on a dark hero image —
+   so its contents must read as on-media, not as theme ink. Without this the
+   light theme puts near-black text on a dark photograph.
+   ------------------------------------------------------------------------ */
+.header:not(.is-stuck) .brand__name { color: var(--on-media); }
+.header:not(.is-stuck) .brand__sub  { color: var(--accent-media); }
+
+.header:not(.is-stuck) .nav__link { color: rgba(255, 255, 255, 0.80); }
+.header:not(.is-stuck) .nav__link:hover { color: #fff; }
+.header:not(.is-stuck) .nav__link::after { background: var(--accent-media); }
+
+.header:not(.is-stuck) .theme-toggle {
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+.header:not(.is-stuck) .theme-toggle:hover {
+  color: var(--accent-media);
+  border-color: var(--accent-media);
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.header:not(.is-stuck) .burger { border-color: rgba(255, 255, 255, 0.32); }
+.header:not(.is-stuck) .burger span { background: var(--on-media); }
+
+/* The menu overlay is its own solid surface, so revert to theme ink there */
+.header:not(.is-stuck) .nav.is-open .nav__link { color: var(--ink); }
+
 .brand { display: flex; flex-direction: column; line-height: 1; }
 .brand__name {
   font-family: var(--font-display);
@@ -662,10 +691,13 @@ em { font-style: italic; }
 .tablist label:hover { border-color: var(--line-strong); color: var(--ink); }
 
 .panel { display: none; }
+/* One grid holding every row, rather than two independent columns. Each
+   left/right pair now shares a grid row, so their baselines and dividers
+   line up even when one description wraps to two lines. */
 .panel__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 clamp(2.5rem, 1rem + 5vw, 5.5rem);
+  column-gap: clamp(2.5rem, 1rem + 5vw, 5.5rem);
 }
 
 /* Wire each radio to its label + panel */
@@ -695,6 +727,7 @@ em { font-style: italic; }
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: baseline;
+  align-content: start;      /* stay top-aligned when the row stretches */
   gap: 0.4rem 1rem;
   padding-block: 1.35rem;
   border-bottom: 1px solid var(--line);

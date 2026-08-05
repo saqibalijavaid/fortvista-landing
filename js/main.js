@@ -12,10 +12,10 @@
 
   /* ===== BRAND: the only values to change here =========================
      WHATSAPP_NUMBER — digits only, country code, no + or spaces.
-                       0331 6999977  ->  923316999977
+                       0322 4396666  ->  923224396666
      THEME_DARK / THEME_LIGHT — any two presets from css/theme.css
      =================================================================== */
-  var WHATSAPP_NUMBER = "923316999977";
+  var WHATSAPP_NUMBER = "923224396666";
   var RESTAURANT_NAME = "FortVista";
   var THEME_DARK  = "mughal";
   var THEME_LIGHT = "ivory";
