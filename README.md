@@ -1,6 +1,6 @@
 # FortVista Eatery & Lodges — Landing Page
 
-**Live:** https://fortvista-landing.vercel.app
+**Live:** https://fortvista.vercel.app
 
 A single-page, plain HTML/CSS landing page for **FortVista Eatery & Lodges**, the
 rooftop restaurant and small hotel on Fort Road, behind the Badshahi Mosque in
