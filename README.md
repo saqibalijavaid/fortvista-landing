@@ -1,5 +1,7 @@
 # FortVista Eatery & Lodges — Landing Page
 
+**Live:** https://fortvista-landing.vercel.app
+
 A single-page, plain HTML/CSS landing page for **FortVista Eatery & Lodges**, the
 rooftop restaurant and small hotel on Fort Road, behind the Badshahi Mosque in
 Lahore's Walled City. No build step, no framework, no dependencies — open
