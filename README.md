@@ -9,6 +9,11 @@ Lahore's Walled City. No build step, no framework, no dependencies — open
 
 Built as a pitch piece, and reusable as a template for other restaurants.
 
+The site is deliberately kept out of search while it is an unapproved pitch
+piece: `robots.txt`, a `noindex` meta tag, and an `X-Robots-Tag` header from
+`vercel.json`. The URL still works when sent to someone directly. Remove all
+three once the client approves going live.
+
 ---
 
 ## Files
