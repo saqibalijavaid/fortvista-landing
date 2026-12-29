@@ -1044,7 +1044,7 @@ html.nav-open .wa-float { opacity: 0; pointer-events: none; }
 
 .footer__bar {
   border-top: 1px solid var(--line);
-  padding-block: 1.6rem;
+  padding-block: 1.6rem 5.5rem; /* clears the floating WhatsApp button */
   display: flex;
   justify-content: space-between;
   gap: 1rem;

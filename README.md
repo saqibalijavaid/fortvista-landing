@@ -9,6 +9,17 @@ Lahore's Walled City. No build step, no framework, no dependencies — open
 
 Built as a pitch piece, and reusable as a template for other restaurants.
 
+Designed and developed by [Maltoki Dev](https://maltoki.dev).
+
+**Contact details are placeholders** while this is a proposal awaiting the
+restaurant's review: phone numbers read `+92 3XX XXX XXXX`, email reads
+"Email coming soon", and every call, WhatsApp, email and social link points at
+`#`, which `js/main.js` swallows so the tap does nothing. The reservation form
+builds its WhatsApp message but does not open it while `WHATSAPP_NUMBER` in
+`js/main.js` is empty. To go live: set `WHATSAPP_NUMBER`, put the real
+`tel:`, `wa.me`, `mailto:` and Facebook links back in `index.html`, and remove
+the three noindex switches below.
+
 The site is deliberately kept out of search while it is an unapproved pitch
 piece: `robots.txt`, a `noindex` meta tag, and an `X-Robots-Tag` header from
 `vercel.json`. The URL still works when sent to someone directly. Remove all
@@ -42,7 +53,8 @@ stylesheet or the browser may serve a stale copy.
 **Real, sourced from public listings** (see RESEARCH.md for links):
 
 - Name, address (2182/A Fort Road, backside Badshahi Mosque, Food Street,
-  Lahore 54000), phone numbers, email, Facebook page
+  Lahore 54000). The phone, email and Facebook page are also sourced (see
+  RESEARCH.md) but shown as placeholders on the pitch
 - Tripadvisor rating 4.3/5 from 11 reviews, ranked #3 of 51 B&Bs/inns in Lahore
 - The three guest quotes — real, public Tripadvisor reviews, attributed
 - Dish names guests actually mention: Chicken Handi, Madrasi Handi, Rajasthani
