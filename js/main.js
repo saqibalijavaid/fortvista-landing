@@ -12,10 +12,10 @@
 
   /* ===== BRAND: the only values to change here =========================
      WHATSAPP_NUMBER — digits only, country code, no + or spaces.
-                       0322 4396666  ->  923224396666
+                       0300 1234567  ->  923001234567
      THEME_DARK / THEME_LIGHT — any two presets from css/theme.css
      =================================================================== */
-  var WHATSAPP_NUMBER = "923224396666";
+  var WHATSAPP_NUMBER = "";   // empty while this is a pitch: every contact button is a placeholder
   var RESTAURANT_NAME = "FortVista";
   var THEME_DARK  = "mughal";
   var THEME_LIGHT = "ivory";
@@ -187,8 +187,17 @@
       var url = "https://wa.me/" + WHATSAPP_NUMBER +
                 "?text=" + encodeURIComponent(lines.join("\n"));
 
+      if (!WHATSAPP_NUMBER) return;
       window.open(url, "_blank", "noopener");
     });
   }
+
+  /* ---- 7. Placeholder links -------------------------------------------
+     While the page is a pitch, call / WhatsApp / email / Facebook links
+     point at "#". Swallow the tap so it does not jump to the top.        */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+  }, true);
 
 })();
